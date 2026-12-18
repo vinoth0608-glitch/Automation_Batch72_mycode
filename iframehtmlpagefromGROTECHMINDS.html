@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Automation Practice – Student & Teacher</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        .card {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 280px;
+            padding: 6px;
+            margin-top: 5px;
+        }
+        iframe {
+            border: 2px solid #2c3e50;
+            margin-top: 15px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Automation Testing Practice Application</h1>
+
+<!-- STUDENT SECTION -->
+<div class="card" id="studentSection">
+    <h2>Student Registration</h2>
+
+    <label for="studentName">Student Name</label>
+    <input type="text" id="studentName" name="studentName" placeholder="Enter student name">
+
+    <label for="studentMobile">Mobile Number</label>
+    <input type="tel" id="studentMobile" name="studentMobile" placeholder="Enter mobile number">
+
+    <label>Gender</label>
+    <input type="radio" id="genderMale" name="studentGender" value="Male">
+    <label for="genderMale">Male</label>
+
+    <input type="radio" id="genderFemale" name="studentGender" value="Female">
+    <label for="genderFemale">Female</label>
+
+    <label for="course">Course</label>
+    <select id="course" name="course">
+        <option value="">-- Select Course --</option>
+        <option value="manual">Manual Testing</option>
+        <option value="automation">Automation Testing</option>
+        <option value="api">API Testing</option>
+    </select>
+
+    <label>
+        <input type="checkbox" id="acceptTerms">
+        Accept Terms & Conditions
+    </label>
+
+    <br>
+    <button id="studentSubmitBtn">Register Student</button>
+</div>
+
+<!-- TEACHER SECTION -->
+<div class="card" id="teacherSection">
+    <h2>Teacher Details</h2>
+
+    <label for="teacherName">Teacher Name</label>
+    <input type="text" id="teacherName" name="teacherName">
+
+    <label for="teacherExperience">Experience (Years)</label>
+    <input type="number" id="teacherExperience" name="teacherExperience">
+
+    <label for="teacherRemarks">Remarks</label>
+    <textarea id="teacherRemarks" rows="4"></textarea>
+</div>
+
+<!-- IFRAME LEVEL 1 -->
+<div class="card">
+    <h2>Student Feedback (Iframe Level 1)</h2>
+
+    <iframe id="iframeLevel1" width="600" height="350"
+        srcdoc="
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <style>
+                body { font-family: Arial; background:#eef2f3; padding:15px; }
+                label { display:block; margin-top:10px; }
+            </style>
+        </head>
+        <body>
+
+            <h3>Feedback Form</h3>
+
+            <label for='feedbackText'>Feedback</label>
+            <input type='text' id='feedbackText'>
+
+            <label>Rating</label>
+            <input type='radio' name='rating' value='Good'> Good
+            <input type='radio' name='rating' value='Average'> Average
+            <input type='radio' name='rating' value='Bad'> Bad
+
+            <br><br>
+            <button id='feedbackSubmitBtn'>Submit Feedback</button>
+
+            <hr>
+
+            <!-- IFRAME LEVEL 2 -->
+            <iframe id='iframeLevel2' width='500' height='200'
+                srcdoc=\"
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        body { font-family: Arial; background:#dfe6e9; padding:10px; }
+                    </style>
+                </head>
+                <body>
+
+                    <h3>Teacher Approval</h3>
+
+                    <label for='approvalStatus'>Approval Status</label>
+                    <select id='approvalStatus'>
+                        <option value=''>-- Select --</option>
+                        <option value='approved'>Approved</option>
+                        <option value='rejected'>Rejected</option>
+                    </select>
+
+                    <br><br>
+                    <button id='approvalBtn'>Submit Approval</button>
+
+                </body>
+                </html>
+                \">
+            </iframe>
+
+        </body>
+        </html>
+        ">
+    </iframe>
+</div>
+
+</body>
+</html>
