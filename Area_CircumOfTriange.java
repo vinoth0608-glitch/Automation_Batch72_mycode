@@ -1,5 +1,3 @@
-package Module1;
-
 public class Area_CircumOfTriange {
 	
 	public static void perimeter()
